@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="profile.jpg" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
+    <script src="https://kit.fontawesome.com/ad69c05094.js" crossorigin="anonymous"></script>
+    <title>Profile card</title>
+</head>
+<body>
+    <article>
+        <div class="card" data-testid="test-profile-card">
+            <figure class="image">
+                <img src="profile.jpg" alt="Profile" data-testid="test-user-avatar" />
+            </figure>
+            <header class="user-info" aria-label="user-info">
+                <h2 data-testid="test-user-name">Aishah</h2>
+                <h4 data-testid="test-user-role">Frontend developer</h3>
+            </header>
+            <p class="bio" data-testid="test-user-bio">
+                I’m a Frontend Developer who loves crafting smooth, intuitive, and engaging user interfaces. Always learning and experimenting with new web technologies.
+            </p>
+            <section class="hobby-section">
+                <h3>Hobbies</h3>
+                <ul class="hobbies" data-testid="test-user-hobbies">
+                    <li>Baking</li>
+                    <li>Programming/coding</li>
+                    <li>Cooking</li>
+                    <li>Making cute crafts</li>
+                </ul>
+            </section>
+            <section class="dislike-section">
+                <h3>Dislikes</h3>
+                <ul class="dislikes" data-testid="test-user-dislikes">
+                    <li>Debugging</li>
+                    <li>Laziness</li>
+                    <li>Rudeness</li>
+                    <li>Dishonesty</li>
+                </ul>
+            </section>
+            <ul class="socials" data-testid="test-user-social-links">
+                <li><a href="https://github.com/aishah-akinsoji" rel="noopener noreferrer" target="_blank" aria-label="github" data-testid="test-user-social-github"><i class="fa-brands fa-github"></i></a></li>
+                <li><a href="https://x.com/aishahakinsoji" target="_blank" rel="noopener noreferrer" aria-label="twitter" data-testid="test-user-social-twitter"><i class="fa-brands fa-twitter"></i></a></li>
+                <li><a href="https://www.instagram.com/aishaakinsoji/" target="_blank" rel="noopener noreferrer" aria-label="instagram" data-testid="test-user-social-instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/aishah-akinsoji-413876287/" target="_blank" rel="noopener noreferrer" aria-label="linkedin" data-testid="test-user-social-linkedin"><i class="fa-brands fa-linkedin"></i></a></li>
+            </ul>
+            <a href="https://api.whatsapp.com/send/?phone=+447404322953&text=Hello%21+I%27d+like+to+get+in+touch+with+Aishah.&type=phone_number&app_absent=0" target="_blank"><button class="btn" data-testid="test-contact-btn"><span class="text-gradient">Message me</span></button></a>
+            <footer class="footer">
+                <span data-testid="test-user-time"></span>
+            </footer>
+        </div>
+    </article>
+    <script src="script.js"></script>
+</body>
+</html>
