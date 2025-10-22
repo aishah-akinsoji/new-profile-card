@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="profile.jpg" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
+    <title>Contact</title>
+</head>
+<body>
+    <div class="card" id="card">
+        <a href="index.html"><i class="fa-solid fa-arrow-left" title="Go back to profile card"></i></a>
+        <form id="contact-form">
+            <input type="hidden" name="time" id="time">
+            <div class="field">
+                <label for="name">Full Name:</label>
+                <div>
+                    <input class="input" aria-describedby="name-error" id="name" name="name"  type="text" data-testid="test-contact-name" required/>
+                    <p class="error" id="name-error" data-testid="test-contact-error-name">Please enter a valid name</p>
+                </div>
+            </div>
+            <div class="field">
+                <label for="email">Email:</label>
+                <div>
+                    <input class="input" aria-describedby="email-error" id="email" type="email" name="email" data-testid="test-contact-email" required/>
+                    <div class="error" id="email-error" data-testid="test-contact-error-email">Please enter a valid email</div>
+                </div>
+            </div>
+            <div class="field">
+                <label for="subject">Subject:</label>
+                <div>
+                    <input class="input" id="subject" aria-describedby="subject-error" type="text" name="title" data-testid="test-contact-subject" required/>
+                    <div class="error" id="subject-error" data-testid="test-contact-error-subject">Please enter a subject</div>
+                </div>
+            </div>
+            <div class="field">
+                <label for="message">Message:</label>
+                <div>
+                    <textarea class="textarea"  aria-describedby="message-error" id="message" name="message" minlength="10" data-testid="test-contact-message" required></textarea>
+                    <div class="error" id="message-error" data-testid="test-contact-error-message">Please enter a message up to 10 characters long</div>
+                </div>
+                <span class="rule">min. 10 characters</span>
+            </div>
+            <button class="gradient-btn" id="submit" type="button" data-testid="test-contact-submit">Submit</button>
+        </form>
+    </div>
+    <script src="https://kit.fontawesome.com/ad69c05094.js" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init({
+              publicKey: "JknPIRsSnuO0BFufQ",
+            });
+        })();
+    </script>
+    <script type="text/javascript">
+        const card = document.getElementById("card");
+        const nameError = document.querySelector('[data-testid="test-contact-error-name"]');
+        const emailError = document.querySelector('[data-testid="test-contact-error-email"]');
+        const subjectError = document.querySelector('[data-testid="test-contact-error-subject"]');
+        const messageError = document.querySelector('[data-testid="test-contact-error-message"]');
+        const username = document.getElementById("name");
+        const email = document.getElementById("email");
+        const subject = document.getElementById("subject");
+        const message = document.getElementById("message");
+        const nameRegex = /^[A-Za-z_ ]+$/;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        nameError.style.display = "none";
+        emailError.style.display = "none";
+        subjectError.style.display = "none";
+        messageError.style.display = "none";
+        window.onload = function() {
+            document.getElementById('submit').addEventListener('click', function(event) {
+                event.preventDefault();
+                let nameHasError = false;
+                let emailHasError = false;
+                let subjectHasError = false;
+                let messageHasError = false;
+                if(!username.value || !nameRegex.test(username.value.trim())){
+                    nameError.style.display = "block";
+                    username.style.borderColor = "red"
+                    nameHasError = true;
+                }
+                if(!email.value || !emailRegex.test(email.value.trim())){
+                    emailError.style.display = "block"
+                    email.style.borderColor = "red"
+                    emailHasError = true;
+                }
+                if(!subject.value){
+                    subjectError.style.display = "block"
+                    subject.style.borderColor = "red"
+                    subjectHasError = true;
+                }
+                if(message.value.trim().length < 10){
+                    messageError.style.display = "block"
+                    message.style.borderColor = "red"
+                    messageHasError = true;
+                }
+                if(!nameHasError && !emailHasError && !subjectHasError && !messageHasError){
+                    emailjs.sendForm('contact_service', 'contact_form', this)
+                    .then(() => {
+                        card.innerHTML = `
+                            <div class="success-container" data-testid="test-contact-success">
+                                <img src="icon-thank-you.svg"/>
+                                <span>
+                                    Your message has been delivered successfully. I will get back to you within 48 hours.
+                                    Check your email for a confirmation reply
+                                </span>
+                                <a href="index.html">
+                                    <button class="gradient-btn">Profile card</button>
+                                </a>
+                            </div>
+                        `
+                    }, (error) => {
+                        card.innerHTML = `
+                            <div class="success-container" data-testid="test-contact-success">
+                                <img src="icon-error.svg"/>
+                                <span>
+                                    Oops! Something went wrong. Please try again later.
+                                </span>
+                                <a href="index.html">
+                                    <button class="gradient-btn">Profile card</button>
+                                </a>
+                            </div>
+                        `
+                    });
+                }
+            });
+            document.getElementById("contact-form").addEventListener("keydown", function(e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    let nameHasError = false;
+                    let emailHasError = false;
+                    let subjectHasError = false;
+                    let messageHasError = false;
+                    if(!username.value || !nameRegex.test(username.value.trim())){
+                        nameError.style.display = "block";
+                        username.style.borderColor = "red"
+                        username.classList.add("shake");
+                        username.addEventListener("animationend", () => {
+                            username.classList.remove("shake");
+                        }, { once: true });
+                        hasError = true;
+                    } else {
+                        
+                    }
+                    if(!email.value || !emailRegex.test(email.value.trim())){
+                        emailError.style.display = "block";
+                        email.style.borderColor = "red";
+                        email.classList.add("shake");
+                        email.addEventListener("animationend", () => {
+                            email.classList.remove("shake");
+                        }, { once: true });
+                        hasError = true;
+                    } 
+                    if(!subject.value){
+                        subjectError.style.display = "block";
+                        subject.style.borderColor = "red";
+                        subject.classList.add("shake");
+                        subject.addEventListener("animationend", () => {
+                            subject.classList.remove("shake");
+                        }, { once: true });
+                        hasError = true;
+                    }
+                    if(message.value.trim().length < 10){
+                        messageError.style.display = "block";
+                        message.style.borderColor = "red";
+                        message.classList.add("shake");
+                        message.addEventListener("animationend", () => {
+                            message.classList.remove("shake");
+                        }, { once: true });
+                        hasError = true;
+                    } 
+                    if(!nameHasError && !emailHasError && !subjectHasError && !messageHasError){
+                        emailjs.sendForm('contact_service', 'contact_form', this)
+                        .then(() => {
+                            card.innerHTML = `
+                                <div class="success-container" data-testid="test-contact-success">
+                                    <img src="icon-thank-you.svg"/>
+                                    <span>
+                                        Your message has been delivered successfully. I will get back to you within 48 hours.
+                                        Check your email for a confirmation reply
+                                    </span>
+                                    <a href="index.html">
+                                        <button class="gradient-btn">Profile card</button>
+                                    </a>
+                                </div>
+                            `
+                        }, (error) => {
+                            card.innerHTML = `
+                                <div class="success-container" data-testid="test-contact-success">
+                                    <img src="icon-error.svg"/>
+                                    <span>
+                                        Oops! Something went wrong. Please try again later.
+                                    </span>
+                                    <a href="index.html">
+                                        <button class="gradient-btn">Profile card</button>
+                                    </a>
+                                </div>
+                            `
+                        });
+                    }
+                }
+            });
+        }
+    </script>
+    <script>
+        const d = new Date();
+        document.getElementById("time").value = d.toLocaleTimeString();
+    </script>
+</body>
+</html>
